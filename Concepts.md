@@ -1,0 +1,26 @@
+# Concepts
+This page dives into the mechanisms `samb` offers to make you more efficient at building a RESTful HTTP API. 
+
+## Providers
+Providers, in `samb`, offer a simple way to add variables to your request scope, following the factory method pattern. These variables can be used as parameters in your handler's invocation.
+
+
+### Guidelines
+Provider factory functions have two parameters and must return a pointer. The two parameters consist of : 
+- r : *http.Request - The current request.
+- w : http.ResponseWriter - The response writer to the current request.
+
+The pointer can point to any type.
+
+
+## Recovery
+With `samb`, you can declare functions to be executed if a handler panics during execution. With the safety net of the `samb` recovery directives, programmers can structure error handling, in a clear, readable and layered format. This also means that you can use `panic` without crashing your server. 
+
+### Guidelines
+Recovery functions must be placed in your project's generated package `api`. The recovery functions must be internal relative to package `api`.
+
+The signature of a `samb` recovery function (in Go) is as follows :
+
+```
+func xXX(w http.ResponseWriter, r *http.Request, m string)
+```
