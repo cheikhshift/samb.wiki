@@ -23,7 +23,7 @@ With `samb`, you can nest routes within other routes. These nested routes are re
 ```
 # SAMB endpoint declarations in YAML.
 routes:
-  provide: ["r"]
+  provide: ["r","w"]
   route :
     - method : "*" # asterisk to indicate parent route should allow all HTTP request methods.
       path : /Foo
