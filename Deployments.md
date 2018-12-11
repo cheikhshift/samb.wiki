@@ -5,7 +5,7 @@
 Download and install the following command to generate the source code needed to deploy your `samb` project to app engine.
 
 ```
-go get github.com/cheikhshift/samb/tree/master/cmd/samb-engine
+go get github.com/cheikhshift/samb/cmd/samb-engine
 ```
 
 Run the following command to generate the source needed for app engine.
