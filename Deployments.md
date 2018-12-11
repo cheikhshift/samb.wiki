@@ -14,7 +14,7 @@ Run the following command to generate the source needed for app engine.
 samb-engine -file=<ENTRY POINT TO PROJECT> -project=<PATH TO PROJECT>
 ```
 
-Once the source is generated, change your terminal's working directory to <PATH TO PROJECT>/cmd/appengine. Then run the following command to create your project, if you haven't already : 
+Once the source is generated, change your terminal's working directory to `<PATH TO PROJECT>`/cmd/appengine. Then run the following command to create your project, if you haven't already : 
 The following command used is provided by Google. You can learn more about it [here](https://cloud.google.com/sdk/gcloud/)
 
 ```
