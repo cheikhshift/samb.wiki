@@ -1,6 +1,8 @@
 # Concepts
 This page dives into the mechanisms `samb` offers to make you more efficient at building a RESTful HTTP API. 
 
+
+
 ## Providers
 Providers, in `samb`, offer a simple way to add variables to your request scope, following the factory method pattern. These variables can be used as parameters in your handler's invocation.
 
@@ -12,6 +14,27 @@ Provider factory functions have two parameters and must return a pointer. The tw
 
 The pointer can point to any type.
 
+## Routing
+`samb` provides a structured language to build APIs. Routing in `samb` is written in a clear, readable and layered format. 
+
+#### Sub routing
+With `samb`, you can nest routes within other routes. These nested routes are referred to as sub routes within this wiki. A sub route's request path would be its path, prefixed by the paths of its parent routes. Have a look at the YAML example below for a better idea :
+
+```
+# SAMB endpoint declarations in YAML.
+routes:
+  provide: ["r"]
+  route :
+    - method : "*" # asterisk to indicate parent route should allow all HTTP request methods.
+      path : /Foo
+      route :
+        - method : GET
+          path : /Bar # full path will be GET /Foo/Bar
+          handler : w.Write([]byte("Hello World"))
+```
+
+#### Provider Inheritance
+Providers provided in a sub route's parent can be used within said sub route.
 
 ## Recovery
 With `samb`, you can declare functions to be executed if a handler panics during execution. With the safety net of the `samb` recovery directives, programmers can structure error handling, in a clear, readable and layered format. This also means that you can use `panic` without crashing your server. 
