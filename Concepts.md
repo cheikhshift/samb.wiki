@@ -29,9 +29,10 @@ routes:
       path : /Foo
       route :
         - method : GET
-          path : /Bar # full path will be GET /Foo/Bar
+          path : /Bar/ # full path will be GET /Foo/Bar/
           handler : w.Write([]byte("Hello World"))
 ```
+The handler used with your route will receive a custom URL path. For example, if the route above was requested with path `/Foo/Bar/ID`, the URL of the request sent to the handler will be `ID`. This simplifies the process of retrieving URL parameters.
 
 #### Provider Inheritance
 Providers provided in a sub route's parent can be used within said sub route.
