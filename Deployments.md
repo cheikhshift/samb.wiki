@@ -22,6 +22,7 @@ gcloud app create
 ```
 
 Deploy to app engine with command :
+Troubleshooting : If your deployment fails, trying to find package : `google.golang.org/appengine`, vendor in your dependencies. While in the `appengine` directory, run `dep -init` (if you haven't). Within the vendor directory, remove the copy of the project you are working on to have the latest version of your code deployed. You may also run `dep` in your top level package and skip modifying the vendor folder.
 
 ```
 gcloud app deploy
