@@ -28,3 +28,22 @@ gcloud app deploy
 ```
 
 Troubleshooting : If your deployment fails, trying to find package : `google.golang.org/appengine`, vendor in your dependencies. While in the `appengine` directory, run `dep -init` (if you haven't). Within the vendor directory, remove the copy of the project you are working on to have the latest version of your code deployed. You may also run `dep` in your top level package and skip modifying the vendor folder.
+
+### Deploy tool
+The `samb` package also features a command to deploy your project, with one invocation.
+
+#### Download
+Run the following command to download and install the program.
+
+```
+go get github.com/cheikhshift/samb/cmd/samb-deploy-gcp
+```
+
+###### Run the following command to display the program's options.
+
+```
+samb-deploy-gcp -h
+```
+
+
+
