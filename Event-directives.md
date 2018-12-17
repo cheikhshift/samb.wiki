@@ -1,4 +1,3 @@
-# Directives
 This page covers `samb` event directives. Syntax examples will be displayed for YAML and `samb` (.se) files. Each directive will have a table, the table will display the directive's name, type and parent. The parent of a directive specifies the directive it is nested in.
 
 - [Events](#events)
