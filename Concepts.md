@@ -18,7 +18,7 @@ The pointer can point to any type.
 `samb` provides a structured language to build APIs. Routing in `samb` is written in a clear, readable and layered format. 
 
 #### Sub routing
-With `samb`, you can nest routes within other routes. These nested routes are referred to as sub routes within this wiki. A sub route's request path would be its path, prefixed by the paths of its parent routes. Have a look at the YAML example below for a better idea :
+With `samb`, you can nest routes within other routes. These nested routes are referred to as sub routes, within this wiki. A sub route's request path would be its path, prefixed by the paths of its parent routes. Have a look at the YAML example below for a better idea :
 
 ```
 # SAMB endpoint declarations in YAML.
