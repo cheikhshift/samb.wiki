@@ -125,7 +125,7 @@ A route defines an HTTP API resource. You can read more about route concepts [he
 
 | Name        			| Type          | Description |
 |:---------------------:|:-------------:|:------------|
-| method      			| string 		| Verb of resource. Use `*` to indicate all verbs. |
+| method      			| string 		| Request verb/method of resource. Use `*` to indicate all verbs/methods. |
 | path      			| string 		| HTTP path to resource. If route is nested, the path used for invocation will be prefixed by the paths of previously defined routes. |
 | provide      			| string array 	| Array of the provider names to use with request. |
 | go      			| [Go](#go) 	| Go code to be ran prior to request handling. This can be additional logging, tracing etc. |
