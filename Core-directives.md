@@ -5,9 +5,9 @@ This page covers  the core `samb` directives. Syntax examples will be displayed 
 	- [Server](#server) 
 	- [Providers](#providers)
 	- [Routes](#routes)
-	- [Middleware](#wip)
--  [Globals](#wip)
--  [Go](#wip)
+-  [Globals](#globals)
+-  [Go](#go)
+- [Package](#package)
 
 
 # HTTP requests
@@ -27,6 +27,9 @@ Directive server is used to define servers or applications (if deploying to App 
 | host      			| string 		| The hostname the server should bind to. (if not deploying to app engine)|
 | port      			| string 		| The port the server should listen on. (if not deploying to app engine)|
 | require      			| string array 		| Other `samb` route definitions to import. |
+| start      			| [App start](Event-directives#app-start)	| Event. |
+| shutdown      			| [App stop](Event-directives#app-stop)	| Event. |
+| recover      			| [Request panic](Event-directives#request-panic)	| Event. |
 
 
 --------------
@@ -128,7 +131,7 @@ A route defines an HTTP API resource. You can read more about route concepts [he
 | method      			| string 		| Request verb/method of resource. Use `*` to indicate all verbs/methods. |
 | path      			| string 		| HTTP path to resource. If route is nested, the path used for invocation will be prefixed by the paths of previously defined routes. |
 | provide      			| string array 	| Array of the provider names to use with request. |
-| go      			| [Go](#go) 	| Go code to be ran prior to request handling. This can be additional logging, tracing etc. |
+| go      			| [Go](#go) 	| Go code to be ran prior to request handling. This can be additional logging, tracing, middleware functions etc. |
 | route      			| [Route](#route) array 	| Nested route. |
 
 
@@ -169,6 +172,111 @@ routes {
 }
 ```
 
+## Globals
+A global represents a variable. A global can be used as an exported application variable or provider definition.
 
-## WIP
-Please check back in a few days :).
+| Directive name        | Type          | Parent	|
+|:---------------------:|:-------------:|:---------:|
+| Global      			| [Global](https://godoc.org/github.com/cheikhshift/samb#Global) | ROOT |
+
+#### Attributes
+
+| Name        			| Type          | Description |
+|:---------------------:|:-------------:|:------------|
+| name      			| string 		| Name of global. |
+| type      			| string 		| Go type of variable. |
+| return      			| string 	| Go code that initializes the variable. If the global is a provider, you must use a function utilizing parameters r (*http.Request) and w (http.ResponseWriter). Those parameters will be in your providers' scope on execution. |
+
+
+-----------
+YAML sample :
+
+```
+...
+# Globals are exported via package 
+# globals
+global:
+  - name: Client
+    type : "*mongo.Client"
+    # Adding comments to exported variable.
+    comment: Shared database res.
+    # The following function is in exported GO
+    # package globals.
+    return : LoadClient()
+...
+``` 
+
+.SE sample :
+
+```
+# Globals are exported via package 
+# globals
+global {
+	name Prod;
+	type bool;
+    # Directive return specifies the 
+    # value of the global variable
+	return false;
+}
+```
+
+## Go
+Directive Go executes declared Go code, in the order it is entered.
+
+| Directive name        | Type          | Parent	|
+|:---------------------:|:-------------:|:---------:|
+| Go      			| [Global](https://godoc.org/github.com/cheikhshift/samb#Go) | [Start](Event-directives#app-start), [Stop](Event-directives#app-stop), [Recover](Event-directives#request-panic) or [Route](#route) |
+
+#### Attributes
+
+| Name        			| Type          | Description |
+|:---------------------:|:-------------:|:------------|
+| do      			| string array 		| Go statements to execute. Please be aware of the variables in scope to prevent compile errors. |
+
+
+
+-----------
+YAML sample :
+
+```
+...
+      go :
+        do :
+          - w.Header().Set("Content-Type", "application/json")
+          - println(r.Method + " request to " + r.URL.Path)
+...
+``` 
+
+.SE sample :
+
+```
+	    go {
+	    	do println("Hello");
+	    	do println(*FooBar);
+	    }
+```
+
+
+## Package
+Directive package is used to define the Go import path of your project. 
+
+| Directive name        | Type          | Parent	|
+|:---------------------:|:-------------:|:---------:|
+| Package      			| string | ROOT |
+
+
+
+-----------
+YAML sample :
+
+```
+...
+package : github.com/cheikhshift/samb
+...
+``` 
+
+.SE sample :
+
+```
+package github.com/cheikhshift/samb;
+```
