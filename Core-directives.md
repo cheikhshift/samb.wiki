@@ -1,4 +1,3 @@
-# Directives
 This page covers  the core `samb` directives. Syntax examples will be displayed for YAML and `samb` (.se) files. Each directive will have a table, the table will display the directive's name, type and parent. The parent of a directive specifies where it is nested. If ROOT is specified as the parent, the directive should be placed at the root of your file.
 
 - [HTTP requests](#http-requests)
