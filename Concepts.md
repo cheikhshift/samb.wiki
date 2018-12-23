@@ -4,7 +4,7 @@ This page dives into the mechanisms `samb` offers to make you more efficient at 
 
 
 ## Providers
-Providers, in `samb`, offer a simple way to add variables to your request scope, following the factory method pattern. These variables can be used as parameters in your handler's invocation.
+Providers, in `samb`, offer a simple way to add variables to your request's scope, following the factory method pattern. These variables can be used as parameters in your handler's invocation.
 
 
 ### Guidelines
