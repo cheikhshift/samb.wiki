@@ -232,7 +232,7 @@ Directive Go executes declared Go code, in the order it is entered.
 
 | Name        			| Type          | Description |
 |:---------------------:|:-------------:|:------------|
-| do      			| string array 		| Go statements to execute. Please be aware of the variables in scope to prevent compile errors. |
+| do      			| string array 		| Go statements to execute. Please be aware of the variables in scope, to prevent compile errors. |
 
 
 
