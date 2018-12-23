@@ -41,7 +41,7 @@ Providers provided in a sub route's parent can be used within said sub route.
 With `samb`, you can declare functions to be executed if a handler panics during execution. With the safety net of the `samb` recovery directives, programmers can structure error handling, in a clear, readable and layered format. This also means that you can use `panic` without crashing your server. 
 
 ### Guidelines
-Recovery functions must be placed in your project's generated package `api`. The recovery functions must be internal relative to package `api`.
+Recovery functions must be placed in your project's generated package `api`. The recovery functions must be internal, relative to package `api`.
 
 The signature of a `samb` recovery function (in Go) is as follows :
 
