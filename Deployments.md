@@ -11,7 +11,7 @@ go get github.com/cheikhshift/samb/cmd/samb-engine
 Run the following command to generate the source needed for app engine.
 
 ```
-samb-engine -file=<ENTRY POINT TO PROJECT> -project=<PATH TO PROJECT>
+samb-engine -file=<ENTRY POINT FILE, RELATIVE TO PROJECT> -project=<PATH TO PROJECT>
 ```
 
 Once the source is generated, change your terminal's working directory to `<PATH TO PROJECT>`/cmd/appengine. Then run the following command to create your project, if you haven't already : 
