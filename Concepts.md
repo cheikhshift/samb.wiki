@@ -29,10 +29,13 @@ routes:
       path : /Foo
       route :
         - method : GET
+          # Uncomment the following line
+          # To use an absolute path :
+          # strict : true
           path : /Bar/ # full path will be GET /Foo/Bar/
           handler : w.Write([]byte("Hello World"))
 ```
-The handler used with your route will receive a custom URL path. For example, if the route above was requested with path `/Foo/Bar/ID`, the URL of the request sent to the handler will be `ID`. This simplifies the process of retrieving URL parameters.
+The handler used with your route will receive a custom URL path. For example, if the route above was requested with path `/Foo/Bar/ID`, the URL of the request sent to the handler will be `ID`. This simplifies the process of retrieving URL parameters. To disable to feature, and use an absolute path with no parameters, set strict to true.
 
 #### Provider Inheritance
 Providers provided in a sub route's parent can be used within said sub route.
