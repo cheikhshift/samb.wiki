@@ -15,7 +15,7 @@ This page covers  the core `samb` directives. Syntax examples will be displayed 
 The following directives allow users to define RESTful HTTP APIs.
 
 ## Server
-Directive server is used to define servers or applications (if deploying to App engine). 
+Directive server is used to define a server or application (if deploying to App engine). 
 
 | Directive name        | Type          | Parent	|
 |:---------------------:|:-------------:|:---------:|
