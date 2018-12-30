@@ -12,7 +12,7 @@ Provider factory functions have two parameters and must return a pointer. The tw
 - r : *http.Request - The current request.
 - w : http.ResponseWriter - The response writer to the current request.
 
-The pointer can point to any type.
+The pointer, can point to any type.
 
 ## Routing
 `samb` provides a structured language to build APIs. Routing in `samb` is written in a clear, readable and layered format. 
@@ -41,7 +41,7 @@ The handler used with your route will receive a custom URL path. For example, if
 Providers provided in a sub route's parent can be used within said sub route.
 
 ## Recovery
-With `samb`, you can declare functions to be executed if a handler panics during execution. With the safety net of the `samb` recovery directives, programmers can structure error handling, in a clear, readable and layered format. This also means that you can use `panic` without crashing your server. 
+With `samb`, you can declare functions to be executed if a handler panics during execution. With the safety net of the `samb` recovery directives, programmers can structure error handling, in a clear, readable and layered format. This also means that you can use `panic(reason string)` without crashing your server. 
 
 ### Guidelines
 Recovery functions must be placed in your project's generated package `api`. The recovery functions must be internal, relative to package `api`.
